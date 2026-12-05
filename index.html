@@ -6,6 +6,60 @@
 <meta name="theme-color" content="#713f32">
 <title>نبض کتابخانه‌ها | داشبورد ماهانه</title>
 <style>
+ .brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.header-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-shrink: 0;
+  gap: 5px;
+}
+
+.header-logo img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+.header-logo small {
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}@media (max-width: 600px) {
+  .brand {
+    gap: 6px;
+  }
+
+  .header-logo img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .header-logo small {
+    font-size: 8px;
+  }
+
+  .header-title {
+    gap: 6px;
+  }
+
+  .header-title h1 {
+    font-size: 18px;
+  }
+}
 :root{--ink:#302a28;--muted:#756b66;--paper:#fffaf2;--card:#fffdf9;--line:#eadfd2;--accent:#a64e32;--accent2:#d18b36;--soft:#f4e4d4;--green:#55765d;--shadow:0 12px 30px #51351b12}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f3e5d7 0,#fffaf3 340px);color:var(--ink);font-family:Tahoma,"Vazirmatn",Arial,sans-serif;line-height:1.9}
 .wrap{width:min(1100px,100%);margin:auto;padding:18px}
@@ -25,12 +79,33 @@ ol.ranks,ul.plain{margin:0;padding:0 23px 0 0}li{padding:5px 0;border-bottom:1px
 footer{text-align:center;color:var(--muted);padding:30px 10px 15px;font-size:13px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.panels{grid-template-columns:1fr}.wrap{padding:14px}.hero{padding:20px}.metric{min-height:110px}}
 @media(max-width:380px){.grid{gap:8px}.metric{padding:12px}.monthbar button{padding:8px 14px}}
-</style>
+.brand {
+  direction: ltr;
+}
+
+.header-title {
+  direction: rtl;
+}</style>
 </head>
 <body>
 <div class="wrap">
-<header>
- <div class="brand"><div class="logo">📚</div><div><h1>نبض کتابخانه‌ها</h1><p>روایت ماهانه عملکرد کتابخانه‌های عمومی استان کرمان</p></div></div>
+<header><div class="brand">
+  <div class="header-logo left-logo">
+    <img src="Logo_nahad-removebg-preview.png" alt="آرم نهاد کتابخانه‌های عمومی کشور">
+    <small>اداره کل کتابخانه‌های عمومی استان کرمان</small>
+  </div>
+
+  <div class="header-title">
+    <div class="header-logo right-logo">
+      <img src="IMG_20261205_091522.jpg" alt="آرم امور کتابخانه‌ها">
+      <small>امور کتابخانه‌های اداره کل استان کرمان</small>
+    </div>
+    <div>
+      <h1>نبض کتابخانه‌ها</h1>
+      <p>روایت ماهانه عملکرد کتابخانه‌های عمومی استان کرمان در شاخص‌های عضو، امانت، پیک کتاب و مرجع مجازی</p>
+    </div>
+  </div>
+</div>
 </header>
 <nav class="monthbar" aria-label="انتخاب ماه">
  <button class="active" data-month="aban" aria-pressed="true">آبان ۱۴۰۵</button>
