@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#713f32">
 <title>نبض کتابخانه‌ها | داشبورد ماهانه</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gulzar&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#302a28;--muted:#756b66;--paper:#fffaf2;--card:#fffdf9;
@@ -30,10 +27,6 @@ header{padding:25px 0 16px}
   flex-shrink:0;gap:5px
 }
 .header-logo img{width:75px;height:75px;object-fit:contain}
-.header-logo small{
-  font-family:"Gulzar",serif;font-size:15px;line-height:2.35;
-  color:#63392e;max-width:180px
-}
 .header-title{display:flex;align-items:center;gap:12px;direction:rtl}
 h1{font-size:clamp(24px,5vw,38px);margin:0;color:#63392e}
 header p{margin:5px 0;color:var(--muted)}
@@ -99,7 +92,6 @@ footer{text-align:center;color:var(--muted);padding:30px 10px 15px;font-size:13p
 @media(max-width:600px){
   .brand{gap:6px}
   .header-logo img{width:52px;height:52px}
-  .header-logo small{font-size:12px;max-width:105px;line-height:2.25}
   .header-title{gap:6px}
   .header-title h1{font-size:18px}
   header p{font-size:11px;line-height:1.7}
@@ -108,7 +100,6 @@ footer{text-align:center;color:var(--muted);padding:30px 10px 15px;font-size:13p
   .grid{gap:8px}
   .metric{padding:12px}
   .monthbar button{padding:8px 14px}
-  .header-logo small{font-size:11px;max-width:90px}
   .header-title h1{font-size:16px}
 }
 </style>
@@ -119,12 +110,10 @@ footer{text-align:center;color:var(--muted);padding:30px 10px 15px;font-size:13p
   <div class="brand">
     <div class="header-logo left-logo">
       <img src="Logo_nahad-removebg-preview.png" alt="آرم نهاد کتابخانه‌های عمومی کشور">
-      <small>اداره کل کتابخانه‌های عمومی استان کرمان</small>
     </div>
     <div class="header-title">
       <div class="header-logo right-logo">
         <img src="IMG_20261205_091522.jpg" alt="آرم امور کتابخانه‌ها">
-        <small>امور کتابخانه‌های اداره کل استان کرمان</small>
       </div>
       <div>
         <h1>نبض کتابخانه‌ها</h1>
@@ -140,7 +129,7 @@ footer{text-align:center;color:var(--muted);padding:30px 10px 15px;font-size:13p
 </nav>
 
 <main id="report" aria-live="polite"></main>
-<footer>امور کتابخانه‌های اداره کل استان کرمان</footer>
+<footer>امور کتابخانه ها<br>اداره کل کتابخانه های عمومی استان کرمان</footer>
 </div>
 
 <script>
