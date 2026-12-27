@@ -102,6 +102,81 @@ footer{text-align:center;color:var(--muted);padding:30px 10px 15px;font-size:13p
   .monthbar button{padding:8px 14px}
   .header-title h1{font-size:16px}
 }
+
+/* کادر سربرگ و لوگوها */
+.brand {
+  border: 2px solid #b58b65;
+  border-radius: 20px;
+  padding: 14px;
+  background: #fffaf2;
+  box-shadow: 0 5px 16px #51351b12;
+}
+
+/* رنگ کارت‌های شاخص */
+.metric:nth-child(2) {
+  background: #eee0cf;
+  border-color: #9b704d;
+}
+
+.metric:nth-child(3) {
+  background: #fff2bd;
+  border-color: #e2bd43;
+}
+
+.metric:nth-child(4) {
+  background: #f9dfc5;
+  border-color: #e58b43;
+}
+
+/* رنگ کادرهای جذب عضو */
+.panel:nth-child(3),
+.panel:nth-child(4),
+.panel:nth-child(5) {
+  background: #f1e2d2;
+  border-color: #a77a53;
+}
+
+/* رنگ کادرهای پیک کتاب */
+.panel:nth-child(6),
+.panel:nth-child(7) {
+  background: #fff3c9;
+  border-color: #dfbd48;
+}
+
+/* رنگ کادرهای مرجع مجازی */
+.panel:nth-child(8) {
+  background: #fbe2ca;
+  border-color: #e49350;
+}
+
+/* تصویر قلب کتابخانه در حاشیه چپ */
+body::before {
+  content: "";
+  position: fixed;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 105px;
+  height: 125px;
+  background: url("nabz-heart-books-transparent.png") center/contain no-repeat;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+}
+
+@media(max-width:760px) {
+  body::before {
+    width: 55px;
+    height: 75px;
+    left: 2px;
+    opacity: 0.55;
+  }
+}
 </style>
 </head>
 <body>
