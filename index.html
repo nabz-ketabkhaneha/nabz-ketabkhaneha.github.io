@@ -31,24 +31,6 @@ body{
   line-height:1.9;
 }
 
-/* تصویر تزئینی قلب و کتاب */
-#nabz-decoration{
-  position:fixed !important;
-  left:8px !important;
-  top:50% !important;
-  transform:translateY(-50%) !important;
-  width:125px !important;
-  height:155px !important;
-  max-width:none !important;
-  display:block !important;
-  visibility:visible !important;
-  opacity:1 !important;
-  object-fit:contain !important;
-  z-index:2147483647 !important;
-  pointer-events:none !important;
-  filter:drop-shadow(0 3px 5px #56351d30);
-}
-
 .wrap{
   width:min(1100px,100%);
   margin:auto;
@@ -138,17 +120,39 @@ header p{
   padding:24px;
   position:relative;
   overflow:hidden;
-  box-shadow:var(--shadow)
+  box-shadow:var(--shadow);
+  min-height:150px;
+}
+
+/* تصویر قلب و کتاب درون کادر گزارش */
+.hero-art{
+  position:absolute;
+  left:12px;
+  bottom:0;
+  width:125px;
+  height:145px;
+  object-fit:contain;
+  display:block;
+  opacity:.95;
+  z-index:0;
+  pointer-events:none;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:720px;
 }
 
 .hero:after{
   content:"🍂";
   position:absolute;
-  left:22px;
+  right:22px;
   top:5px;
   font-size:68px;
   opacity:.22;
-  transform:rotate(-25deg)
+  transform:rotate(-25deg);
+  z-index:0;
 }
 
 .eyebrow{font-size:13px;opacity:.85}
@@ -325,11 +329,15 @@ footer{
   .hero{padding:20px}
   .metric{min-height:110px}
 
-  #nabz-decoration{
-    width:70px !important;
-    height:90px !important;
-    left:3px !important;
-    opacity:.9 !important;
+  .hero-art{
+    width:85px;
+    height:105px;
+    left:5px;
+    opacity:.9;
+  }
+
+  .hero-content{
+    padding-left:65px;
   }
 }
 
@@ -357,14 +365,6 @@ footer{
 </head>
 
 <body>
-
-<!-- تصویر قلب و کتاب -->
-<img
-  id="nabz-decoration"
-  src="https://nabz-ketabkhaneha.github.io/nabz-heart-books-transparent%281%29.png?v=3"
-  alt="قلب و کتاب"
-  loading="eager"
->
 
 <div class="wrap">
 
@@ -486,9 +486,17 @@ function render(key){
 
   document.getElementById("report").innerHTML=
     `<section class="hero">
-      <div class="eyebrow">گزارش ماهانه · آرشیو عملکرد</div>
-      <h2>${d.month} ${d.year}</h2>
-      <p>${d.intro}</p>
+      <img
+        class="hero-art"
+        src="https://nabz-ketabkhaneha.github.io/nabz-heart-books-transparent%281%29.png"
+        alt="قلب و کتاب"
+        loading="eager"
+      >
+      <div class="hero-content">
+        <div class="eyebrow">گزارش ماهانه · آرشیو عملکرد</div>
+        <h2>${d.month} ${d.year}</h2>
+        <p>${d.intro}</p>
+      </div>
     </section>
 
     <section class="grid">${cards}</section>
