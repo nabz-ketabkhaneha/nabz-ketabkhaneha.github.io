@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -5,195 +6,379 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#713f32">
 <title>نبض کتابخانه‌ها | داشبورد ماهانه</title>
+
 <style>
 :root{
-  --ink:#302a28;--muted:#756b66;--paper:#fffaf2;--card:#fffdf9;
-  --line:#eadfd2;--accent:#a64e32;--accent2:#d18b36;--soft:#f4e4d4;
-  --green:#55765d;--shadow:0 12px 30px #51351b12
+  --ink:#302a28;
+  --muted:#756b66;
+  --paper:#fffaf2;
+  --card:#fffdf9;
+  --line:#eadfd2;
+  --accent:#a64e32;
+  --accent2:#d18b36;
+  --soft:#f4e4d4;
+  --green:#55765d;
+  --shadow:0 12px 30px #51351b12
 }
+
 *{box-sizing:border-box}
+
 body{
-  margin:0;background:linear-gradient(180deg,#f3e5d7 0,#fffaf3 340px);
-  color:var(--ink);font-family:Tahoma,"Vazirmatn",Arial,sans-serif;line-height:1.9
+  margin:0;
+  background:linear-gradient(180deg,#f3e5d7 0,#fffaf3 340px);
+  color:var(--ink);
+  font-family:Tahoma,"Vazirmatn",Arial,sans-serif;
+  line-height:1.9;
+  position:relative;
 }
-.wrap{width:min(1100px,100%);margin:auto;padding:18px}
+
+/* تصویر قلب و کتاب در حاشیه چپ */
+body::before{
+  content:"";
+  position:fixed;
+  left:8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:105px;
+  height:125px;
+  background-image:url("./nabz-heart-books-transparent.png");
+  background-position:center;
+  background-size:contain;
+  background-repeat:no-repeat;
+  opacity:.85;
+  pointer-events:none;
+  z-index:0;
+}
+
+.wrap{
+  width:min(1100px,100%);
+  margin:auto;
+  padding:18px;
+  position:relative;
+  z-index:1;
+}
+
 header{padding:25px 0 16px}
+
 .brand{
-  display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;
-  direction:ltr
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  width:100%;
+  direction:ltr;
+  border:2px solid #b58b65;
+  border-radius:20px;
+  padding:14px;
+  background:#fffaf2;
+  box-shadow:0 5px 16px #51351b12;
 }
+
 .header-logo{
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-  flex-shrink:0;gap:5px
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  flex-shrink:0;
+  gap:5px
 }
-.header-logo img{width:75px;height:75px;object-fit:contain;display:block}
-.header-title{display:flex;align-items:center;gap:12px;direction:rtl}
-h1{font-size:clamp(24px,5vw,38px);margin:0;color:#63392e}
-header p{margin:5px 0;color:var(--muted)}
-.monthbar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+
+.header-logo img{
+  width:75px;
+  height:75px;
+  object-fit:contain;
+  display:block
+}
+
+.header-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  direction:rtl
+}
+
+h1{
+  font-size:clamp(24px,5vw,38px);
+  margin:0;
+  color:#63392e
+}
+
+header p{
+  margin:5px 0;
+  color:var(--muted)
+}
+
+.monthbar{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:20px 0
+}
+
 .monthbar button,.tab{
-  border:1px solid var(--line);background:#fffaf4;color:var(--ink);
-  border-radius:999px;padding:10px 20px;font:inherit;cursor:pointer
+  border:1px solid var(--line);
+  background:#fffaf4;
+  color:var(--ink);
+  border-radius:999px;
+  padding:10px 20px;
+  font:inherit;
+  cursor:pointer
 }
+
 .monthbar button.active{
-  background:var(--accent);border-color:var(--accent);color:white;
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white;
   box-shadow:0 7px 18px #a64e3230
 }
+
 .hero{
   background:linear-gradient(120deg,#743f34,#a95535 60%,#c47a38);
-  color:white;border-radius:26px;padding:24px;position:relative;overflow:hidden;
+  color:white;
+  border-radius:26px;
+  padding:24px;
+  position:relative;
+  overflow:hidden;
   box-shadow:var(--shadow)
 }
+
 .hero:after{
-  content:"🍂";position:absolute;left:22px;top:5px;font-size:68px;
-  opacity:.22;transform:rotate(-25deg)
+  content:"🍂";
+  position:absolute;
+  left:22px;
+  top:5px;
+  font-size:68px;
+  opacity:.22;
+  transform:rotate(-25deg)
 }
+
 .eyebrow{font-size:13px;opacity:.85}
-.hero h2{margin:4px 0;font-size:clamp(22px,4vw,32px)}
-.hero p{margin:0;max-width:720px;color:#fff1e6}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:17px 0}
+
+.hero h2{
+  margin:4px 0;
+  font-size:clamp(22px,4vw,32px)
+}
+
+.hero p{
+  margin:0;
+  max-width:720px;
+  color:#fff1e6
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin:17px 0
+}
+
 .metric{
-  background:var(--card);border:1px solid var(--line);border-radius:19px;
-  padding:17px;box-shadow:var(--shadow);min-height:120px
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:17px;
+  box-shadow:var(--shadow);
+  min-height:120px
 }
+
 .metric .ico{font-size:25px}
-.metric strong{display:block;font-size:17px;margin-top:3px}
+
+.metric strong{
+  display:block;
+  font-size:17px;
+  margin-top:3px
+}
+
 .metric small{color:var(--muted)}
-.section-title{display:flex;align-items:center;gap:10px;margin:27px 0 12px}
-.section-title h3{margin:0;font-size:21px}
-.section-title span{color:var(--muted);font-size:13px}
-.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+.metric:nth-child(2){
+  background:#eee0cf;
+  border-color:#9b704d
+}
+
+.metric:nth-child(3){
+  background:#fff2bd;
+  border-color:#e2bd43
+}
+
+.metric:nth-child(4){
+  background:#f9dfc5;
+  border-color:#e58b43
+}
+
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:27px 0 12px
+}
+
+.section-title h3{
+  margin:0;
+  font-size:21px
+}
+
+.section-title span{
+  color:var(--muted);
+  font-size:13px
+}
+
+.panels{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px
+}
+
 .panel{
-  background:var(--card);border:1px solid var(--line);border-radius:20px;
-  padding:18px;box-shadow:var(--shadow)
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:var(--shadow)
 }
-.panel h4{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
-.panel-icon{font-size:22px;line-height:1;flex-shrink:0}
-.panel p.note{margin:0 0 8px;color:var(--muted);font-size:13px}
-ol.ranks,ul.plain{margin:0;padding:0 23px 0 0}
-li{padding:5px 0;border-bottom:1px dashed #eee3d7}
+
+.panel h4{
+  margin:0 0 10px;
+  font-size:17px;
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+
+.panel-icon{
+  font-size:22px;
+  line-height:1;
+  flex-shrink:0
+}
+
+.panel p.note{
+  margin:0 0 8px;
+  color:var(--muted);
+  font-size:13px
+}
+
+ol.ranks,ul.plain{
+  margin:0;
+  padding:0 23px 0 0
+}
+
+li{
+  padding:5px 0;
+  border-bottom:1px dashed #eee3d7
+}
+
 li:last-child{border:0}
+
 .rank{
-  display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;
-  background:var(--soft);color:#78442f;font-size:13px;margin-left:7px
+  display:inline-grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:var(--soft);
+  color:#78442f;
+  font-size:13px;
+  margin-left:7px
 }
+
 .pill{
-  display:inline-block;background:#f6eadb;color:#774632;border-radius:30px;
-  padding:3px 10px;font-size:12px;margin:2px
+  display:inline-block;
+  background:#f6eadb;
+  color:#774632;
+  border-radius:30px;
+  padding:3px 10px;
+  font-size:12px;
+  margin:2px
 }
-footer{text-align:center;color:var(--muted);padding:30px 10px 15px;font-size:13px}
+
+/* رنگ کادرهای جذب عضو */
+.panel:nth-child(3),
+.panel:nth-child(4),
+.panel:nth-child(5){
+  background:#f1e2d2;
+  border-color:#a77a53
+}
+
+/* رنگ کادرهای پیک کتاب */
+.panel:nth-child(6),
+.panel:nth-child(7){
+  background:#fff3c9;
+  border-color:#dfbd48
+}
+
+/* رنگ کادرهای مرجع مجازی */
+.panel:nth-child(8){
+  background:#fbe2ca;
+  border-color:#e49350
+}
+
+footer{
+  text-align:center;
+  color:var(--muted);
+  padding:30px 10px 15px;
+  font-size:13px
+}
+
 @media(max-width:760px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .panels{grid-template-columns:1fr}
   .wrap{padding:14px}
   .hero{padding:20px}
   .metric{min-height:110px}
+
+  body::before{
+    width:55px;
+    height:75px;
+    left:2px;
+    opacity:.55
+  }
 }
+
 @media(max-width:600px){
   .brand{gap:6px}
-  .header-logo img{width:52px;height:52px}
+  .header-logo img{
+    width:52px;
+    height:52px
+  }
   .header-title{gap:6px}
   .header-title h1{font-size:18px}
-  header p{font-size:11px;line-height:1.7}
+  header p{
+    font-size:11px;
+    line-height:1.7
+  }
 }
+
 @media(max-width:380px){
   .grid{gap:8px}
   .metric{padding:12px}
   .monthbar button{padding:8px 14px}
   .header-title h1{font-size:16px}
 }
-
-/* کادر سربرگ و لوگوها */
-.brand {
-  border: 2px solid #b58b65;
-  border-radius: 20px;
-  padding: 14px;
-  background: #fffaf2;
-  box-shadow: 0 5px 16px #51351b12;
-}
-
-/* رنگ کارت‌های شاخص */
-.metric:nth-child(2) {
-  background: #eee0cf;
-  border-color: #9b704d;
-}
-
-.metric:nth-child(3) {
-  background: #fff2bd;
-  border-color: #e2bd43;
-}
-
-.metric:nth-child(4) {
-  background: #f9dfc5;
-  border-color: #e58b43;
-}
-
-/* رنگ کادرهای جذب عضو */
-.panel:nth-child(3),
-.panel:nth-child(4),
-.panel:nth-child(5) {
-  background: #f1e2d2;
-  border-color: #a77a53;
-}
-
-/* رنگ کادرهای پیک کتاب */
-.panel:nth-child(6),
-.panel:nth-child(7) {
-  background: #fff3c9;
-  border-color: #dfbd48;
-}
-
-/* رنگ کادرهای مرجع مجازی */
-.panel:nth-child(8) {
-  background: #fbe2ca;
-  border-color: #e49350;
-}
-
-/* تصویر قلب کتابخانه در حاشیه چپ */
-body::before {
-  content: "";
-  position: fixed;
-  left: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 105px;
-  height: 125px;
-  background: url("nabz-heart-books-transparent.png") center/contain no-repeat;
-  opacity: 0.85;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.wrap {
-  position: relative;
-  z-index: 1;
-}
-
-@media(max-width:760px) {
-  body::before {
-    width: 55px;
-    height: 75px;
-    left: 2px;
-    opacity: 0.55;
-  }
-}
 </style>
 </head>
+
 <body>
 <div class="wrap">
+
 <header>
   <div class="brand">
     <div class="header-logo left-logo">
       <img src="Logo_nahad_1405.png" alt="آرم نهاد کتابخانه‌های عمومی کشور">
     </div>
+
     <div class="header-title">
       <div class="header-logo right-logo">
         <img src="rmbg-transparent.png" alt="آرم امور کتابخانه‌ها">
       </div>
+
       <div>
         <h1>نبض کتابخانه‌ها</h1>
-        <p>  
-          روایت ماهانه عملکرد کتابخانه‌های عمومی استان کرمان در <strong>۶ ماهه دوم ۱۴۰۵</strong><br><strong>شاخص‌ها:</strong> امانت، عضویت، پیک کتاب، مرجع مجازی</p>
+        <p>
+          روایت ماهانه عملکرد کتابخانه‌های عمومی استان کرمان در
+          <strong>۶ ماهه دوم ۱۴۰۵</strong><br>
+          <strong>شاخص‌ها:</strong>
+          امانت، عضویت، پیک کتاب، مرجع مجازی
+        </p>
       </div>
     </div>
   </div>
@@ -205,7 +390,12 @@ body::before {
 </nav>
 
 <main id="report" aria-live="polite"></main>
-<footer>امور کتابخانه ها<br>اداره کل کتابخانه های عمومی استان کرمان</footer>
+
+<footer>
+  امور کتابخانه ها<br>
+  اداره کل کتابخانه های عمومی استان کرمان
+</footer>
+
 </div>
 
 <script>
@@ -224,6 +414,7 @@ const reports={
       {title:"مرجع مجازی | کتابخانه‌های برتر",note:"کتابخانه‌های دارای عملکرد برتر",items:["مرکزی کرمان","شهید مطهری سیرجان","شهید صدر بردسیر"],type:"rank"}
     ]
   },
+
   mehr:{
     month:"مهر",year:"۱۴۰۵",
     intro:"نگاهی جامع به عملکرد و موارد نیازمند توجه در شاخص‌های چهارگانه کتابخانه‌ها.",
@@ -249,6 +440,7 @@ function iconFor(title){
 
 function render(key){
   const d=reports[key];
+
   const metrics=[
     ["📖","امانت","رتبه‌بندی شهرستان‌ها"],
     ["🧑‍🤝‍🧑","جذب عضو","کتابخانه‌ها و شهرستان‌ها"],
@@ -263,12 +455,19 @@ function render(key){
   });
 
   const cards=metrics.map(m=>
-    `<div class="metric"><div class="ico">${m[0]}</div><strong>${m[1]}</strong><small>${m[2]}</small></div>`
+    `<div class="metric">
+      <div class="ico">${m[0]}</div>
+      <strong>${m[1]}</strong>
+      <small>${m[2]}</small>
+    </div>`
   ).join("");
 
   const panels=d.panels.map(p=>
     `<article class="panel">
-      <h4><span class="panel-icon" aria-hidden="true">${iconFor(p.title)}</span><span>${p.title}</span></h4>
+      <h4>
+        <span class="panel-icon" aria-hidden="true">${iconFor(p.title)}</span>
+        <span>${p.title}</span>
+      </h4>
       <p class="note">${p.note}</p>
       ${p.type==="rank"
         ? `<ol class="ranks">${p.items.map(x=>`<li>${x}</li>`).join("")}</ol>`
@@ -283,18 +482,23 @@ function render(key){
       <h2>${d.month} ${d.year}</h2>
       <p>${d.intro}</p>
     </section>
+
     <section class="grid">${cards}</section>
+
     <div class="section-title">
       <h3>مرور شاخص‌ها</h3>
       <span>فهرست‌های ثبت‌شده برای این ماه</span>
     </div>
+
     <section class="panels">${panels}</section>`;
 }
 
 document.querySelectorAll(".monthbar button").forEach(b=>{
   b.addEventListener("click",()=>render(b.dataset.month));
 });
+
 render("aban");
 </script>
+
 </body>
 </html>
