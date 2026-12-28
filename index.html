@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
@@ -17,7 +18,7 @@
   --accent2:#d18b36;
   --soft:#f4e4d4;
   --green:#55765d;
-  --shadow:0 12px 30px #51351b12
+  --shadow:0 12px 30px #51351b12;
 }
 
 *{box-sizing:border-box}
@@ -60,39 +61,39 @@ header{padding:25px 0 16px}
   align-items:center;
   text-align:center;
   flex-shrink:0;
-  gap:5px
+  gap:5px;
 }
 
 .header-logo img{
   width:75px;
   height:75px;
   object-fit:contain;
-  display:block
+  display:block;
 }
 
 .header-title{
   display:flex;
   align-items:center;
   gap:12px;
-  direction:rtl
+  direction:rtl;
 }
 
 h1{
   font-size:clamp(24px,5vw,38px);
   margin:0;
-  color:#63392e
+  color:#63392e;
 }
 
 header p{
   margin:5px 0;
-  color:var(--muted)
+  color:var(--muted);
 }
 
 .monthbar{
   display:flex;
   gap:9px;
   flex-wrap:wrap;
-  margin:20px 0
+  margin:20px 0;
 }
 
 .monthbar button,.tab{
@@ -102,14 +103,14 @@ header p{
   border-radius:999px;
   padding:10px 20px;
   font:inherit;
-  cursor:pointer
+  cursor:pointer;
 }
 
 .monthbar button.active{
   background:var(--accent);
   border-color:var(--accent);
   color:white;
-  box-shadow:0 7px 18px #a64e3230
+  box-shadow:0 7px 18px #a64e3230;
 }
 
 .hero{
@@ -144,20 +145,20 @@ header p{
 
 .hero h2{
   margin:4px 0;
-  font-size:clamp(22px,4vw,32px)
+  font-size:clamp(22px,4vw,32px);
 }
 
 .hero p{
   margin:0;
   max-width:720px;
-  color:#fff1e6
+  color:#fff1e6;
 }
 
 .grid{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:13px;
-  margin:17px 0
+  margin:17px 0;
 }
 
 .metric{
@@ -166,7 +167,7 @@ header p{
   border-radius:19px;
   padding:17px;
   box-shadow:var(--shadow);
-  min-height:120px
+  min-height:120px;
 }
 
 .metric .ico{font-size:25px}
@@ -174,47 +175,47 @@ header p{
 .metric strong{
   display:block;
   font-size:17px;
-  margin-top:3px
+  margin-top:3px;
 }
 
 .metric small{color:var(--muted)}
 
 .metric:nth-child(2){
   background:#eee0cf;
-  border-color:#9b704d
+  border-color:#9b704d;
 }
 
 .metric:nth-child(3){
   background:#fff2bd;
-  border-color:#e2bd43
+  border-color:#e2bd43;
 }
 
 .metric:nth-child(4){
   background:#f9dfc5;
-  border-color:#e58b43
+  border-color:#e58b43;
 }
 
 .section-title{
   display:flex;
   align-items:center;
   gap:10px;
-  margin:27px 0 12px
+  margin:27px 0 12px;
 }
 
 .section-title h3{
   margin:0;
-  font-size:21px
+  font-size:21px;
 }
 
 .section-title span{
   color:var(--muted);
-  font-size:13px
+  font-size:13px;
 }
 
 .panels{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px
+  gap:14px;
 }
 
 .panel{
@@ -222,7 +223,7 @@ header p{
   border:1px solid var(--line);
   border-radius:20px;
   padding:18px;
-  box-shadow:var(--shadow)
+  box-shadow:var(--shadow);
 }
 
 .panel h4{
@@ -230,29 +231,29 @@ header p{
   font-size:17px;
   display:flex;
   align-items:center;
-  gap:8px
+  gap:8px;
 }
 
 .panel-icon{
   font-size:22px;
   line-height:1;
-  flex-shrink:0
+  flex-shrink:0;
 }
 
 .panel p.note{
   margin:0 0 8px;
   color:var(--muted);
-  font-size:13px
+  font-size:13px;
 }
 
 ol.ranks,ul.plain{
   margin:0;
-  padding:0 23px 0 0
+  padding:0 23px 0 0;
 }
 
 li{
   padding:5px 0;
-  border-bottom:1px dashed #eee3d7
+  border-bottom:1px dashed #eee3d7;
 }
 
 li:last-child{border:0}
@@ -266,7 +267,7 @@ li:last-child{border:0}
   background:var(--soft);
   color:#78442f;
   font-size:13px;
-  margin-left:7px
+  margin-left:7px;
 }
 
 .pill{
@@ -276,25 +277,25 @@ li:last-child{border:0}
   border-radius:30px;
   padding:3px 10px;
   font-size:12px;
-  margin:2px
+  margin:2px;
 }
 
 .panel:nth-child(3),
 .panel:nth-child(4),
 .panel:nth-child(5){
   background:#f1e2d2;
-  border-color:#a77a53
+  border-color:#a77a53;
 }
 
 .panel:nth-child(6),
 .panel:nth-child(7){
   background:#fff3c9;
-  border-color:#dfbd48
+  border-color:#dfbd48;
 }
 
 .panel:nth-child(8){
   background:#fbe2ca;
-  border-color:#e49350
+  border-color:#e49350;
 }
 
 /* تصویر قلب و کتاب در پایین صفحه */
@@ -338,9 +339,7 @@ footer{
   .hero{padding:20px}
   .metric{min-height:110px}
 
-  .footer-area{
-    min-height:120px;
-  }
+  .footer-area{min-height:120px}
 
   .footer-art{
     width:110px;
@@ -356,15 +355,18 @@ footer{
 
 @media(max-width:600px){
   .brand{gap:6px}
+
   .header-logo img{
     width:52px;
-    height:52px
+    height:52px;
   }
+
   .header-title{gap:6px}
   .header-title h1{font-size:18px}
+
   header p{
     font-size:11px;
-    line-height:1.7
+    line-height:1.7;
   }
 }
 
@@ -373,13 +375,13 @@ footer{
   .metric{padding:12px}
   .monthbar button{padding:8px 14px}
   .header-title h1{font-size:16px}
+
   .footer-art{
     width:95px;
     height:105px;
   }
-  footer{
-    padding-left:95px;
-  }
+
+  footer{padding-left:95px}
 }
 </style>
 </head>
@@ -422,7 +424,7 @@ footer{
 <div class="footer-area">
   <img
     class="footer-art"
-    src="ghalb-ketab-۱-۱.webp?v=2"
+    src="ghalb-ketab-۱.webp"
     alt="قلب و کتاب"
     loading="eager"
   >
