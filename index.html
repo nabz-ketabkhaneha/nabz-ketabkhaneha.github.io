@@ -29,25 +29,20 @@ body{
   color:var(--ink);
   font-family:Tahoma,"Vazirmatn",Arial,sans-serif;
   line-height:1.9;
-  position:relative;
 }
 
 /* تصویر قلب و کتاب در حاشیه چپ */
-body::before{
-  content:"";
+.side-art{
   position:fixed;
   left:8px;
   top:50%;
   transform:translateY(-50%);
   width:105px;
   height:125px;
- background-image:url("./nabz-heart-books-transparent(1).png");
-  background-position:center;
-  background-size:contain;
-  background-repeat:no-repeat;
+  object-fit:contain;
   opacity:.85;
   pointer-events:none;
- z-index:2;
+  z-index:10;
 }
 
 .wrap{
@@ -326,7 +321,7 @@ footer{
   .hero{padding:20px}
   .metric{min-height:110px}
 
-  body::before{
+  .side-art{
     width:55px;
     height:75px;
     left:2px;
@@ -358,6 +353,12 @@ footer{
 </head>
 
 <body>
+
+<!-- تصویر قلب و کتاب -->
+<img class="side-art"
+src="./nabz-heart-books-transparent(1).png"
+alt="قلب و کتاب">
+
 <div class="wrap">
 
 <header>
