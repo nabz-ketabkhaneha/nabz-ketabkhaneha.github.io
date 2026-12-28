@@ -124,26 +124,10 @@ header p{
   min-height:165px;
 }
 
-/* تصویر قلب و کتاب؛ واضح‌تر و پررنگ‌تر */
-.hero-art{
-  position:absolute;
-  left:12px;
-  bottom:0;
-  width:150px;
-  height:160px;
-  object-fit:contain;
-  display:block;
-  opacity:1;
-  z-index:1;
-  pointer-events:none;
-  filter:contrast(1.3) saturate(1.25) drop-shadow(0 3px 6px #00000070);
-}
-
 .hero-content{
   position:relative;
   z-index:2;
   max-width:720px;
-  padding-left:105px;
 }
 
 .hero:after{
@@ -296,7 +280,6 @@ li:last-child{border:0}
   margin:2px
 }
 
-/* رنگ کادرهای جذب عضو */
 .panel:nth-child(3),
 .panel:nth-child(4),
 .panel:nth-child(5){
@@ -304,24 +287,49 @@ li:last-child{border:0}
   border-color:#a77a53
 }
 
-/* رنگ کادرهای پیک کتاب */
 .panel:nth-child(6),
 .panel:nth-child(7){
   background:#fff3c9;
   border-color:#dfbd48
 }
 
-/* رنگ کادرهای مرجع مجازی */
 .panel:nth-child(8){
   background:#fbe2ca;
   border-color:#e49350
 }
 
+/* تصویر قلب و کتاب در پایین صفحه */
+.footer-area{
+  position:relative;
+  min-height:155px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:15px;
+  border-top:1px solid #eadfd2;
+}
+
+.footer-art{
+  position:absolute;
+  left:8px;
+  bottom:0;
+  width:145px;
+  height:145px;
+  object-fit:contain;
+  display:block;
+  opacity:1;
+  pointer-events:none;
+  filter:contrast(1.5) saturate(1.4)
+         drop-shadow(0 4px 7px #51351b45);
+}
+
 footer{
   text-align:center;
   color:var(--muted);
-  padding:30px 10px 15px;
-  font-size:13px
+  padding:30px 10px 15px 155px;
+  font-size:13px;
+  position:relative;
+  z-index:1;
 }
 
 @media(max-width:760px){
@@ -331,15 +339,19 @@ footer{
   .hero{padding:20px}
   .metric{min-height:110px}
 
-  .hero-art{
-    width:105px;
-    height:120px;
-    left:5px;
-    opacity:1;
+  .footer-area{
+    min-height:120px;
   }
 
-  .hero-content{
-    padding-left:75px;
+  .footer-art{
+    width:110px;
+    height:115px;
+    left:0;
+  }
+
+  footer{
+    padding:25px 5px 12px 110px;
+    font-size:12px;
   }
 }
 
@@ -362,6 +374,13 @@ footer{
   .metric{padding:12px}
   .monthbar button{padding:8px 14px}
   .header-title h1{font-size:16px}
+  .footer-art{
+    width:95px;
+    height:105px;
+  }
+  footer{
+    padding-left:95px;
+  }
 }
 </style>
 </head>
@@ -401,10 +420,19 @@ footer{
 
 <main id="report" aria-live="polite"></main>
 
-<footer>
-  امور کتابخانه ها<br>
-  اداره کل کتابخانه های عمومی استان کرمان
-</footer>
+<div class="footer-area">
+  <img
+    class="footer-art"
+    src="https://nabz-ketabkhaneha.github.io/nabz-heart-books-transparent%281%29.png"
+    alt="قلب و کتاب"
+    loading="eager"
+  >
+
+  <footer>
+    امور کتابخانه ها<br>
+    اداره کل کتابخانه های عمومی استان کرمان
+  </footer>
+</div>
 
 </div>
 
@@ -488,12 +516,6 @@ function render(key){
 
   document.getElementById("report").innerHTML=
     `<section class="hero">
-      <img
-        class="hero-art"
-        src="https://nabz-ketabkhaneha.github.io/nabz-heart-books-transparent%281%29.png"
-        alt="قلب و کتاب"
-        loading="eager"
-      >
       <div class="hero-content">
         <div class="eyebrow">گزارش ماهانه · آرشیو عملکرد</div>
         <h2>${d.month} ${d.year}</h2>
