@@ -31,20 +31,22 @@ body{
   line-height:1.9;
 }
 
-/* تصویر قلب و کتاب */
-.side-art{
+/* تصویر تزئینی قلب و کتاب */
+#nabz-decoration{
   position:fixed !important;
+  left:8px !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+  width:125px !important;
+  height:155px !important;
+  max-width:none !important;
   display:block !important;
   visibility:visible !important;
-  left:10px;
-  top:50%;
-  transform:translateY(-50%);
-  width:110px;
-  height:130px;
-  object-fit:contain;
-  opacity:.9;
-  pointer-events:none;
-  z-index:99999 !important;
+  opacity:1 !important;
+  object-fit:contain !important;
+  z-index:2147483647 !important;
+  pointer-events:none !important;
+  filter:drop-shadow(0 3px 5px #56351d30);
 }
 
 .wrap{
@@ -323,11 +325,11 @@ footer{
   .hero{padding:20px}
   .metric{min-height:110px}
 
-  .side-art{
-    width:55px;
-    height:75px;
-    left:2px;
-    opacity:.65
+  #nabz-decoration{
+    width:70px !important;
+    height:90px !important;
+    left:3px !important;
+    opacity:.9 !important;
   }
 }
 
@@ -356,11 +358,12 @@ footer{
 
 <body>
 
-<!-- تصویر قلب و کتاب با آدرس مستقیم -->
+<!-- تصویر قلب و کتاب -->
 <img
-  class="side-art"
-  src="https://nabz-ketabkhaneha.github.io/nabz-heart-books-transparent(1).png"
+  id="nabz-decoration"
+  src="https://nabz-ketabkhaneha.github.io/nabz-heart-books-transparent%281%29.png?v=3"
   alt="قلب و کتاب"
+  loading="eager"
 >
 
 <div class="wrap">
