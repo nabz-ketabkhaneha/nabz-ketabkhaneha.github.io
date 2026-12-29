@@ -180,7 +180,7 @@ header p{
 
 .metric small{color:var(--muted)}
 
-/* رنگ شاخص امانت: نارنجی آجری */
+/* رنگ شاخص امانت */
 .metric:nth-child(1){
   background:#D98B52;
   border-color:#B96B3D;
@@ -286,6 +286,7 @@ li:last-child{border:0}
   margin:2px;
 }
 
+/* رنگ‌بندی عمومی کادرها */
 .panel:nth-child(3),
 .panel:nth-child(4),
 .panel:nth-child(5){
@@ -303,6 +304,18 @@ li:last-child{border:0}
 .panel:nth-child(9){
   background:#fbe2ca;
   border-color:#e49350;
+}
+
+/* کادرهای امانت: نارنجی آجری */
+.panel.panel-loan{
+  background:#D98B52;
+  border-color:#B96B3D;
+}
+
+/* کادرهای برتر عضویت: رنگ هماهنگ با عضویت */
+.panel.panel-membership{
+  background:#f1e2d2;
+  border-color:#a77a53;
 }
 
 /* تصویر قلب و کتاب در پایین صفحه */
@@ -552,6 +565,19 @@ function iconFor(title){
   return "💻";
 }
 
+function panelClassFor(title){
+  if(title.startsWith("امانت")) return "panel-loan";
+
+  if(
+    (title.startsWith("جذب عضو") || title.startsWith("عضویت")) &&
+    title.includes("کتابخانه‌های برتر")
+  ){
+    return "panel-membership";
+  }
+
+  return "";
+}
+
 function render(key){
   const d=reports[key];
 
@@ -577,7 +603,7 @@ function render(key){
   ).join("");
 
   const panels=d.panels.map(p=>
-    `<article class="panel">
+    `<article class="panel ${panelClassFor(p.title)}">
       <h4>
         <span class="panel-icon" aria-hidden="true">${iconFor(p.title)}</span>
         <span>${p.title}</span>
