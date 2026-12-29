@@ -180,6 +180,12 @@ header p{
 
 .metric small{color:var(--muted)}
 
+/* رنگ شاخص امانت: نارنجی آجری */
+.metric:nth-child(1){
+  background:#D98B52;
+  border-color:#B96B3D;
+}
+
 .metric:nth-child(2){
   background:#eee0cf;
   border-color:#9b704d;
@@ -293,7 +299,8 @@ li:last-child{border:0}
   border-color:#dfbd48;
 }
 
-.panel:nth-child(8){
+.panel:nth-child(8),
+.panel:nth-child(9){
   background:#fbe2ca;
   border-color:#e49350;
 }
@@ -415,7 +422,8 @@ footer{
 </header>
 
 <nav class="monthbar" aria-label="انتخاب ماه">
-  <button class="active" data-month="aban" aria-pressed="true">آبان ۱۴۰۵</button>
+  <button class="active" data-month="azar" aria-pressed="true">آذر ۱۴۰۵</button>
+  <button data-month="aban" aria-pressed="false">آبان ۱۴۰۵</button>
   <button data-month="mehr" aria-pressed="false">مهر ۱۴۰۵</button>
 </nav>
 
@@ -433,9 +441,79 @@ footer{
     اداره کل کتابخانه های عمومی استان کرمان
   </footer>
 </div>
-  
+
 <script>
 const reports={
+
+  azar:{
+    month:"آذر",year:"۱۴۰۵",
+    intro:"نگاهی جامع به عملکرد و موارد نیازمند توجه در شاخص‌های چهارگانه کتابخانه‌ها.",
+    panels:[
+      {
+        title:"امانت | شهرستان‌های برتر",
+        note:"شهرستان‌های برتر در شاخص امانت",
+        items:["کوهبنان","ریگان","فهرج"],
+        type:"rank"
+      },
+      {
+        title:"امانت | شهرستان‌های نیازمند توجه",
+        note:"شهرستان‌های نیازمند توجه در شاخص امانت",
+        items:["قلعه‌گنج","جازموریان","عنبرآباد"],
+        type:"rank"
+      },
+      {
+        title:"جذب عضو | شهرستان‌های برتر",
+        note:"شهرستان‌های برتر در شاخص جذب عضو",
+        items:["ریگان","کوهبنان","فهرج"],
+        type:"rank"
+      },
+      {
+        title:"جذب عضو | شهرستان‌های نیازمند توجه",
+        note:"شهرستان‌های نیازمند توجه در شاخص جذب عضو",
+        items:["قلعه‌گنج","جازموریان","انار"],
+        type:"rank"
+      },
+      {
+        title:"عضویت | کتابخانه‌های برتر",
+        note:"کتابخانه‌های برتر در شاخص عضویت",
+        items:["علامه امینی(ره) زرند","سیدجواد افصح هجری رفسنجان","مرکزی کرمان"],
+        type:"rank"
+      },
+      {
+        title:"جذب عضو | کتابخانه‌های نیازمند توجه",
+        note:"کتابخانه‌های نیازمند توجه در جذب عضو",
+        items:[
+          "حضرت زینب(س) انار",
+          "ابوالفضل مردهک (عنبرآباد)",
+          "شهدای خانوک (زرند)",
+          "خدیجه کبری(س) جیرفت"
+        ],
+        type:"list"
+      },
+      {
+        title:"پیک کتاب | کتابخانه‌های برتر",
+        note:"کتابخانه‌های برتر در شاخص پیک کتاب",
+        items:["کوثر ولایت ریگان","امام سجاد(ع) بافت","مالک اشتر بلوک(جیرفت)"],
+        type:"rank"
+      },
+      {
+        title:"پیک کتاب | شهرستان‌های فاقد آمار",
+        note:"شهرستان‌های فاقد آمار پیک کتاب",
+        items:[
+          "انار","بردسیر","جازموریان","رودبار جنوب","شهربابک",
+          "فاریاب","فهرج","قلعه‌گنج","عنبرآباد","نرماشیر"
+        ],
+        type:"list"
+      },
+      {
+        title:"مرجع مجازی | کتابخانه‌های برتر",
+        note:"کتابخانه‌های برتر در شاخص مرجع مجازی",
+        items:["مرکزی کرمان","شهید مطهری سیرجان","علامه مجلسی رابر"],
+        type:"rank"
+      }
+    ]
+  },
+
   aban:{
     month:"آبان",year:"۱۴۰۵",
     intro:"نگاهی جامع به عملکرد و موارد نیازمند توجه در شاخص‌های چهارگانه کتابخانه‌ها.",
@@ -469,7 +547,7 @@ const reports={
 
 function iconFor(title){
   if(title.startsWith("امانت")) return "📖";
-  if(title.startsWith("جذب عضو")) return "🧑‍🤝‍🧑";
+  if(title.startsWith("جذب عضو") || title.startsWith("عضویت")) return "🧑‍🤝‍🧑";
   if(title.startsWith("پیک کتاب")) return "🚲";
   return "💻";
 }
@@ -535,7 +613,7 @@ document.querySelectorAll(".monthbar button").forEach(b=>{
   b.addEventListener("click",()=>render(b.dataset.month));
 });
 
-render("aban");
+render("azar");
 </script>
 
 </body>
