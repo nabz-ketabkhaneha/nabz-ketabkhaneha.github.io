@@ -312,10 +312,17 @@ li:last-child{border:0}
   border-color:#B96B3D;
 }
 
-/* کادرهای برتر عضویت: رنگ هماهنگ با عضویت */
-.panel.panel-membership{
+/* کادرهای برتر عضویت و جذب عضو */
+.panel.panel-membership,
+.panel.panel-engagement{
   background:#f1e2d2;
   border-color:#a77a53;
+}
+
+/* کادر شهرستان‌های فاقد آمار پیک کتاب: زرد */
+.panel.panel-yellow{
+  background:#fff3c9;
+  border-color:#dfbd48;
 }
 
 /* تصویر قلب و کتاب در پایین صفحه */
@@ -565,14 +572,32 @@ function iconFor(title){
   return "💻";
 }
 
+/* تعیین رنگ کادر بر اساس عنوان، نه شماره آن */
 function panelClassFor(title){
-  if(title.startsWith("امانت")) return "panel-loan";
+
+  if(title.startsWith("امانت")){
+    return "panel-loan";
+  }
 
   if(
-    (title.startsWith("جذب عضو") || title.startsWith("عضویت")) &&
-    title.includes("کتابخانه‌های برتر")
+    title.includes("کتابخانه‌های برتر") &&
+    (title.startsWith("جذب عضو") || title.startsWith("عضویت"))
   ){
     return "panel-membership";
+  }
+
+  if(
+    title.startsWith("جذب عضو") &&
+    title.includes("کتابخانه‌های نیازمند توجه")
+  ){
+    return "panel-engagement";
+  }
+
+  if(
+    title.startsWith("پیک کتاب") &&
+    title.includes("شهرستان‌های فاقد آمار")
+  ){
+    return "panel-yellow";
   }
 
   return "";
